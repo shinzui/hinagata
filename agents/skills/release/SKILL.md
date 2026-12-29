@@ -221,6 +221,22 @@ EOF
 Use the root `CHANGELOG.md` entries as the notes body, include the Hackage
 links table, and report the GitHub release URL when done.
 
+### 8. Record the release in Mori
+
+After the tag is pushed and the GitHub release exists, run:
+
+```bash
+./scripts/record-release.sh v<version>
+```
+
+It records the release in `mori://shinzui/hinagata` with the root
+`CHANGELOG.md` section of the tagged commit as its notes, plus the commit, tag
+and comparison link. A `### Breaking Changes` section marks it breaking. Mori
+keeps recorded notes and the first recorded time permanently, so the changelog
+section must hold no secret. If this step fails, the release is already out:
+fix the cause and run the same command again, which is safe.
+`./scripts/record-release.sh --plan` shows what Mori is missing without writing.
+
 ## Important
 
 - Always ask the user to confirm the version bump and all changelog/bounds
